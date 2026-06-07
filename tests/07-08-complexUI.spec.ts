@@ -27,7 +27,65 @@ test.describe('JS Dialogs', () => {
     });
 });
 
+test.describe('JS Confirm Dialogs', () => {
+    test('accept the confirm dialog', async ({ page }) => {
+        const alertsPage = new AlertsPage(page);
 
+        await alertsPage.goto();
+
+        const dialogPromise = page.waitForEvent('dialog');
+
+        alertsPage.clickConfirmButton();
+
+        const dialog = await dialogPromise;
+
+        await alertsPage.assertDialogType(dialog, 'confirm');
+        await alertsPage.assertDialogMessage(dialog, 'I am a JS Confirm');
+
+        await dialog.accept();
+
+        await alertsPage.assertResult('You clicked: Ok');
+    });
+
+    test('dismis the confirm dialog', async ({ page }) => {
+        const alertsPage = new AlertsPage(page);
+
+        await alertsPage.goto();
+
+        const dialogPromise = page.waitForEvent('dialog');
+
+        alertsPage.clickConfirmButton();
+
+        const dialog = await dialogPromise;
+
+        await alertsPage.assertDialogType(dialog, 'confirm');
+        await alertsPage.assertDialogMessage(dialog, 'I am a JS Confirm');
+
+        await dialog.dismiss();
+
+        await alertsPage.assertResult('You clicked: Cancel');
+    });
+});
+
+test.describe('JS Prompt Dialogs', () => {
+    test( 'type a value in the prompt dialog and accept it', async ({ page }) => {
+        const alertsPage = new AlertsPage(page);
+
+        await alertsPage.goto();
+
+        const dialogPromise = page.waitForEvent('dialog');
+
+        alertsPage.clickPromptButton();
+
+        const dialog = await dialogPromise;
+
+        await alertsPage.assertDialogType(dialog, 'prompt');
+        await alertsPage.assertDialogMessage(dialog, 'I am a JS prompt');
+
+        const inputValue = 'I accept this ';
+        await dialog.accept(inputValue);
+    });
+});
 test.describe('DOM Modals', () => {
     test('cliking the Close button hides the DOM Modal', async ({ page }) => {
         const modalsPage = new ModalsPage(page);
@@ -86,7 +144,7 @@ test.describe('New Windows / Popups', () => {
 });
 
 test.describe('Nested frames and iFrames', () => {
-    test.only('Nested frames', async ({ page }) => {
+    test('Nested frames', async ({ page }) => {
         const nestedFrames = new NestedFrames(page);
 
         await nestedFrames.goto();
