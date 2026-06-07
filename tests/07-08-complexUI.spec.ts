@@ -84,6 +84,8 @@ test.describe('JS Prompt Dialogs', () => {
 
         const inputValue = 'I accept this ';
         await dialog.accept(inputValue);
+
+        await alertsPage.assertResult(`You entered: ${inputValue}`);
     });
 });
 test.describe('DOM Modals', () => {
