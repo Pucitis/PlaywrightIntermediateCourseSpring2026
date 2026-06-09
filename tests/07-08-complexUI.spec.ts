@@ -5,6 +5,7 @@ import { WindowsPage } from '../pages/theInternetHerokuApp/WindowsPage';
 import { UploadPage } from '../pages/theInternetHerokuApp/UploadPage';
 import { DownloadPage } from '../pages/theInternetHerokuApp/DownloadPage';
 import { NestedFrames } from '../pages/theInternetHerokuApp/NestedFrames';
+import { IFramePage } from '../pages/theInternetHerokuApp/IFramePage';
 
 test.describe('JS Dialogs', () => {
     test('waitForEvent dialog - inspect type and message before handling', async ({ page }) => {
@@ -68,7 +69,7 @@ test.describe('JS Confirm Dialogs', () => {
 });
 
 test.describe('JS Prompt Dialogs', () => {
-    test( 'type a value in the prompt dialog and accept it', async ({ page }) => {
+    test('type a value in the prompt dialog and accept it', async ({ page }) => {
         const alertsPage = new AlertsPage(page);
 
         await alertsPage.goto();
@@ -123,7 +124,7 @@ test.describe('File upload and file download', () => {
         console.log(download)
 
         await downloadPage.asertFileSaved(download);
-        
+
     });
 });
 
@@ -139,7 +140,7 @@ test.describe('New Windows / Popups', () => {
         ]);
 
         await popup.waitForLoadState();
-        
+
         const newWindowPage = new WindowsPage(popup);
         await newWindowPage.assertPageHeading('New Window');
     });
@@ -154,5 +155,19 @@ test.describe('Nested frames and iFrames', () => {
         await nestedFrames.assertFrameContains('frame-left', 'LEFT');
         await nestedFrames.assertFrameContains('frame-middle', 'MIDDLE');
         await nestedFrames.assertFrameContains('frame-right', 'RIGHT');
+    });
+});
+
+test.describe('iFrames', () => {
+
+    test('Type text in web IDE', async ({ page }) => {
+        const iFramePage = new IFramePage(page);
+
+        await iFramePage.goto();
+
+        const testToInsert = "test one two";
+        await iFramePage.typeTextInEditor(testToInsert);
+
+        await iFramePage.assertEditorContainsText(testToInsert);
     });
 });
